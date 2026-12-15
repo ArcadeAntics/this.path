@@ -67,6 +67,10 @@ extern0 SEXP0
 #if R_version_less_than(4,2,0)
     existsSymbol                           INI_as(Rf_install("exists")),
 #endif
+
+    dotsLengthSymbol                       INI_as(Rf_install("...length")),
+
+
     documentcontextSymbol                  INI_as(Rf_install(".@R_PACKAGE_NAME@::document.context")),
     errcndSymbol                           INI_as(Rf_install("errcnd")),
     associated_with_fileSymbol             INI_as(Rf_install("associated.with.file")),

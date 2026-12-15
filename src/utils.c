@@ -192,3 +192,64 @@ SEXP do_str_equal_useBytes do_formals
     Rf_unprotect(1);
     return value;
 }
+
+
+SEXP do_dotsMissing do_formals
+{
+    do_start_no_call_op("...missing", 0);
+
+
+    SEXP e = parent_frame(rho);
+    if (my_findValInFrame(e, R_DotsSymbol) == my_UnboundValue)
+        Rf_error(_("incorrect context: the current call has no '...' to look in"));
+
+
+    int len;
+    {
+        SEXP expr = Rf_protect(Rf_lang1(dotsLengthSymbol));
+        len = Rf_asInteger(Rf_eval(expr, e));
+        Rf_unprotect(1);
+    }
+
+
+    SEXP value = Rf_protect(Rf_allocVector(LGLSXP, len));
+    int *lvalue = LOGICAL(value);
+    SEXP expr = Rf_protect(Rf_lang2(missingSymbol, R_NilValue));
+    char buf[15];
+    for (int i = 0; i < len; i++) {
+        snprintf(buf, 15, "..%d", i + 1);
+        SETCADR(expr, Rf_install(buf));
+        lvalue[i] = Rf_asLogical(Rf_eval(expr, e));
+    }
+    Rf_unprotect(2);
+    return value;
+}
+
+
+SEXP do_ddmissing do_formals
+{
+    do_start_no_op("..missing", 1);
+
+
+    int i;
+    SEXP si = CAR(args);
+    if (!Rf_isNumeric(si) || Rf_xlength(si) != 1)
+        Rf_errorcall(call, _("indexing '...' with an invalid index"));
+    i = Rf_asInteger(si);
+    if (i <= 0)
+        Rf_error(_("indexing '...' with non-positive index %d"), i);
+
+
+    SEXP e = parent_frame(rho);
+    if (my_findValInFrame(e, R_DotsSymbol) == my_UnboundValue)
+        Rf_error(_("incorrect context: the current call has no '...' to look in"));
+
+
+    SEXP value = Rf_protect(Rf_allocVector(LGLSXP, 1));
+    char buf[15];
+    snprintf(buf, 15, "..%d", i);
+    SEXP expr = Rf_protect(Rf_lang2(missingSymbol, Rf_install(buf)));
+    LOGICAL(value)[0] = Rf_asLogical(Rf_eval(expr, e));
+    Rf_unprotect(2);
+    return value;
+}

@@ -1,6 +1,6 @@
 ##
 ## this.path : Get Executing Script's Path
-## Copyright (C) 2022-2024   Iris Simmons
+## Copyright (C) 2022-2026   Iris Simmons
 ##
 
 
@@ -1014,3 +1014,11 @@ source.exprs <- function (exprs, evaluated = FALSE, envir = parent.frame(), echo
     }
     invisible(yy)
 }
+
+
+...missing <- function ()
+.External2(.C_...missing)
+
+
+..missing <- function (n)
+.External2(.C_..missing, n)

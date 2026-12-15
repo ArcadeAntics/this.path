@@ -336,6 +336,8 @@ extern SEXP do_scalar_streql do_formals;
 extern SEXP do_tolower_ASCII do_formals;
 extern SEXP do_toupper_ASCII do_formals;
 extern SEXP do_str_equal_useBytes do_formals;
+extern SEXP do_dotsMissing   do_formals;
+extern SEXP do_ddmissing     do_formals;
 
 
 #endif  /* R_THISPATH_THISPATH_H */

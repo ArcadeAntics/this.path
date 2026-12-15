@@ -11,6 +11,9 @@
     \itemize{
       \item{\code{path.join()}, \code{path.unsplit()}, \code{withArgs()}, and
         \code{asArgs()} now ignore a missing last argument.}
+
+      \item{Added \code{...missing()} and \code{..missing(n)} to test whether a
+        value was specified for each argument of \code{\dots}.}
     }
   }
   \subsection{BUG FIXES}{

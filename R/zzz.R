@@ -486,6 +486,8 @@ if (getRversion() < "3.0.0") {
     fix_External2(.IS_SCALAR_STR)
     fix_External2(.AS_SCALAR_STR)
     fix_External2(.scalar_streql)
+    fix_External2(...missing)
+    fix_External2(..missing)
 
 
     rm(fix_External2)

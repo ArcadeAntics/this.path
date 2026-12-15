@@ -288,6 +288,8 @@ static const R_ExternalMethodDef externalRoutines[] = {
 {"tolower_ASCII", (DL_FUNC) &do_tolower_ASCII, 1},
 {"toupper_ASCII", (DL_FUNC) &do_toupper_ASCII, 1},
 {"str_equal_useBytes", (DL_FUNC) &do_str_equal_useBytes, 2},
+{"...missing"   , (DL_FUNC) &do_dotsMissing  , 0},
+{"..missing"    , (DL_FUNC) &do_ddmissing    , 1},
 
 
 {NULL, NULL, 0}

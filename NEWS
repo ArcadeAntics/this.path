@@ -7,6 +7,9 @@ CHANGES IN @R_PACKAGE_NAME@ @R_PACKAGE_VERSION@ (@R_PACKAGE_DATE@):
     * path.join(), path.unsplit(), withArgs(), and asArgs() now ignore
       a missing last argument.
 
+    * Added ...missing() and ..missing(n) to test whether a value was
+      specified for each argument of '...'.
+
   BUG FIXES:
 
     * this.path() once again works in 'Positron' after update
