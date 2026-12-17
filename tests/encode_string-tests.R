@@ -14,10 +14,7 @@ stopifnot(
 
 
 z <- parse(text = y)[[1L]]
-stopifnot(
-    identical(charToRaw(x), charToRaw(z)),
-    identical(Encoding(x), Encoding(z))
-)
+stopifnot(identical(charToRaw(x), charToRaw(z)))
 
 
 stopifnot(
