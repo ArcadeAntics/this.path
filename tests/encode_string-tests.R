@@ -13,7 +13,7 @@ stopifnot(
 )
 
 
-z <- parse(text = y, keep.source = FALSE)[[1L]]
+z <- parse(text = y)[[1L]]
 stopifnot(
     identical(charToRaw(x), charToRaw(z)),
     identical(Encoding(x), Encoding(z))
