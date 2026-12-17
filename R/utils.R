@@ -796,7 +796,7 @@ identical(x, y)
                   on.exit()
                   close(file)
                   srcfile <- srcfilecopy(filename, lines, file.mtime(filename)[1],
-                    isFile = .is_abs_path(filename))
+                    isFile = is_abs_path(filename))
                 }
                 else {
                   from_file <- TRUE

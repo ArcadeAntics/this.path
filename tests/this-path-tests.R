@@ -215,7 +215,7 @@ local({
         opt2 <- options(`@R_PACKAGE_NAME@::sys.path() expectation` = normalizePath(tmp, "/", TRUE))
         setwd(basename_dir); box::set_script_path(@R_PACKAGE_NAME@::path.join(basename_dir, "."))
         fun(box::use(module = ./.(as.symbol(sub("\\.R$", "", basename_R))))); box::unload(module)
-        if (!@R_PACKAGE_NAME@:::.is_abs_path(rel_path_R)) {
+        if (!@R_PACKAGE_NAME@::is_abs_path(rel_path_R)) {
             tmp_fun <- function(x) {
                 n <- length(x)
                 if (n > 1L)

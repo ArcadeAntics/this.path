@@ -254,6 +254,35 @@ int is_abs_path_unix(const char *s)
 }
 
 
+/* FIXME: come up with a better name later */
+int is_abs_path_windows_alt(const char *s)
+{
+    int drivewidth = _drive_width_windows(s, /* consider_tilde */ 0);
+
+
+    if (drivewidth <= 0) return 0;
+
+
+    /* s starts with d: or similar */
+    if (drivewidth == 2) {
+        /* s starts with d:/ or similar */
+        if (*(s + 2) == '/' || *(s + 2) == '\\')
+            return 1;
+        else return 0;
+    }
+
+
+    return 1;
+}
+
+
+/* FIXME: come up with a better name later */
+int is_abs_path_unix_alt(const char *s)
+{
+    if (*s == '/') return 1; else return 0;
+}
+
+
 
 
 
@@ -376,10 +405,10 @@ SEXP _do_is_abs_path(int windows, SEXP args)
     int *lvalue = LOGICAL(value);
     if (windows) {
         for (R_xlen_t i = 0; i < n; i++)
-            lvalue[i] = is_abs_path_windows(R_CHAR(STRING_ELT(path, i)));
+            lvalue[i] = is_abs_path_windows_alt(R_CHAR(STRING_ELT(path, i)));
     } else {
         for (R_xlen_t i = 0; i < n; i++)
-            lvalue[i] = is_abs_path_unix(R_CHAR(STRING_ELT(path, i)));
+            lvalue[i] = is_abs_path_unix_alt(R_CHAR(STRING_ELT(path, i)));
     }
     Rf_unprotect(1);
     return value;

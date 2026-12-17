@@ -295,6 +295,7 @@ if (getRversion() < "3.0.0") {
     fix_External2(.path_unsplit_windows)
     fix_External2(.path_unsplit_unix)
     fix_External2(path.unsplit)
+    fix_External2(is_abs_path)
     fix_External2(.is_abs_path)
     fix_External2(.splitroot_windows)
     fix_External2(.splitroot_unix)

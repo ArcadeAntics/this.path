@@ -136,8 +136,12 @@ path.unsplit <- function (...)
 .External2(.C_path_unsplit)
 
 
+is_abs_path <- function (path, expand = TRUE)
+.External2(.C_is_abs_path, if (expand) path.expand(path) else path)
+
+
 .is_abs_path <- function (path)
-.External2(.C_is_abs_path, path)
+.External2(.C_is_abs_path, path.expand(path))
 
 
 .splitroot_windows <- function (path, expand = TRUE)
