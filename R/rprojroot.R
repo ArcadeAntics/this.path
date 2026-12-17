@@ -92,7 +92,7 @@ tmp$find_file <- function (..., path = ".")
 }
 
 
-tmp$make_fix_file <- .removeSource_from_inner_functions(
+tmp$make_fix_file <- rm_source_subfun(
                      function (path = getwd(), subdir = NULL)
 {
     path <- normalizePath(path, winslash = "/", mustWork = TRUE)

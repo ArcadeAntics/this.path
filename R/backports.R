@@ -31,7 +31,7 @@ list.files <- function (path = ".", pattern = NULL, all.files = FALSE, full.name
 
 
 ## parse(keep.source = getOption("keep.source")) was added in R 3.0.0
-parse <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+parse <- rm_source(evalq(envir = .BaseNamespaceEnv,
          function (file = "", n = NULL, text = NULL, prompt = "?", keep.source = getOption("keep.source"),
     srcfile = NULL, encoding = "unknown")
 {
@@ -130,7 +130,7 @@ lengths <- function (x, use.names = TRUE)
 
 
 ## file.info(extra_cols = TRUE) was added in R 3.2.0
-file.info <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+file.info <- rm_source(evalq(envir = .BaseNamespaceEnv,
              function (..., extra_cols = TRUE)
 {
     if (extra_cols)
@@ -140,19 +140,19 @@ file.info <- .removeSource(evalq(envir = .BaseNamespaceEnv,
 ))
 
 
-file.mtime <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+file.mtime <- rm_source(evalq(envir = .BaseNamespaceEnv,
               function (...)
 file.info(...)$mtime
 ))
 
 
-file.size <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+file.size <- rm_source(evalq(envir = .BaseNamespaceEnv,
              function (...)
 file.info(...)$size
 ))
 
 
-.isdir <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+.isdir <- rm_source(evalq(envir = .BaseNamespaceEnv,
           function (...)
 file.info(...)$isdir
 ))
@@ -161,7 +161,7 @@ file.info(...)$isdir
 } else {  ## (getRversion() >= "3.2.0")
 
 
-.isdir <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+.isdir <- rm_source(evalq(envir = .BaseNamespaceEnv,
           function (...)
 file.info(..., extra_cols = FALSE)$isdir
 ))
@@ -195,7 +195,7 @@ endsWith <- function (x, suffix)
 if (getRversion() < "3.4.0") {
 
 
-print.connection <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+print.connection <- rm_source(evalq(envir = .BaseNamespaceEnv,
                     function (x, ...)
 {
     usumm <- tryCatch(unlist(summary(x)), error = function(e) {
@@ -250,7 +250,7 @@ withAutoprint <- .withAutoprint
 } else {  ## (getRversion() >= "3.4.0")
 
 
-.withAutoprint <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+.withAutoprint <- rm_source(evalq(envir = .BaseNamespaceEnv,
                   function (exprs, evaluated = FALSE, local = parent.frame(), print. = TRUE,
     echo = TRUE, max.deparse.length = Inf, width.cutoff = max(20, getOption("width")),
     deparseCtrl = c("keepInteger", "showAttributes", "keepNA"),
@@ -291,13 +291,13 @@ if (getRversion() < "3.5.0") {
 ## isTRUE(x) was previously defined as:
 ## function (x)
 ## identical(TRUE, x)
-isTRUE <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+isTRUE <- rm_source(evalq(envir = .BaseNamespaceEnv,
           function (x)
 is.logical(x) && length(x) == 1L && !is.na(x) && x
 ))
 
 
-isFALSE <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+isFALSE <- rm_source(evalq(envir = .BaseNamespaceEnv,
            function (x)
 is.logical(x) && length(x) == 1L && !is.na(x) && !x
 ))
@@ -309,7 +309,7 @@ is.logical(x) && length(x) == 1L && !is.na(x) && !x
 if (getRversion() < "3.6.0") {
 
 
-errorCondition <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+errorCondition <- rm_source(evalq(envir = .BaseNamespaceEnv,
                   function (message, ..., class = NULL, call = NULL)
 structure(list(message = as.character(message), call = call, ...),
     class = c(class, "error", "condition"))
@@ -361,13 +361,13 @@ Sys.setFileTime <- function (path, time)
 if (getRversion() < "4.0.0") {
 
 
-deparse1 <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+deparse1 <- rm_source(evalq(envir = .BaseNamespaceEnv,
             function (expr, collapse = " ", width.cutoff = 500L, ...)
 paste(deparse(expr, width.cutoff, ...), collapse = collapse)
 ))
 
 
-unlink <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+unlink <- rm_source(evalq(envir = .BaseNamespaceEnv,
           function (x, recursive = FALSE, force = FALSE, expand = TRUE)
 unlink(x, recursive = recursive, force = force)
 ))
@@ -384,7 +384,7 @@ if (getRversion() < "4.1.0") {
 
 
 ## bquote(splice = TRUE) was added in R 4.1.0
-bquote <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+bquote <- rm_source(evalq(envir = .BaseNamespaceEnv,
           function (expr, where = parent.frame(), splice = FALSE)
 {
     if (!is.environment(where))
@@ -436,7 +436,7 @@ if (getRversion() < "4.2.0") {
 
 
 ## gettext(trim = TRUE) was added in R 4.2.0
-gettext <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+gettext <- rm_source(evalq(envir = .BaseNamespaceEnv,
            function (..., domain = NULL, trim = TRUE)
 {
     gettext(..., domain = domain)
@@ -445,7 +445,7 @@ gettext <- .removeSource(evalq(envir = .BaseNamespaceEnv,
 
 
 ## gettextf(trim = TRUE) was added in R 4.2.0
-gettextf <- .removeSource(evalq(envir = .BaseNamespaceEnv,
+gettextf <- rm_source(evalq(envir = .BaseNamespaceEnv,
             function (fmt, ..., domain = NULL, trim = TRUE)
 sprintf(gettext(fmt, domain = domain), ...)
 ))

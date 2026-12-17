@@ -13,7 +13,7 @@
 is.character(x) && length(unclass(x)) == 1L
 
 
-.removeSource <- function (fn)
+rm_source <- function (fn)
 {
     recurse <- function(part) {
         if (is.name(part)) return(part)
@@ -56,7 +56,7 @@ is.character(x) && length(unclass(x)) == 1L
 .R_FunctionSymbol <- as.symbol("function")
 
 
-.removeSource_from_inner_functions <- function (fn)
+rm_source_subfun <- function (fn)
 {
     ## allow a function/language object to keep its source references
     ## while removing source references from any sub functions
@@ -64,7 +64,7 @@ is.character(x) && length(unclass(x)) == 1L
         if (is.name(part))
             part
         else if (is.call(part) && identical(part[[1L]], .R_FunctionSymbol))
-            .removeSource(part)
+            rm_source(part)
         else if (is.language(part) && is.recursive(part)) {
             for (i in seq_along(part))
                 part[i] <- list(recurse(part[[i]]))
@@ -87,3 +87,7 @@ is.character(x) && length(unclass(x)) == 1L
     }
     else stop("argument is not a function or language object:", typeof(fn))
 }
+
+
+delayedAssign(".removeSource", { rm_source })
+delayedAssign(".removeSource_from_inner_functions", { rm_source_subfun })

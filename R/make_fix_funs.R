@@ -4,7 +4,7 @@
 ##
 
 
-path.functions <- .removeSource_from_inner_functions(
+path.functions <- rm_source_subfun(
                   function (file, delayed = FALSE, local = FALSE, n = 0L, envir = parent.frame(n + 1L),
     matchThisEnv = getOption("topLevelEnvironment"),
     srcfile = if (n) sys.parent(n) else 0L)

@@ -7,6 +7,12 @@
 useDynLib(@R_PACKAGE_NAME@, .registration = TRUE, .fixes = ".C_")
 
 
+## 0.R             ----
+
+
+export(rm_source, rm_source_subfun)
+
+
 ## backports.R     ----
 
 

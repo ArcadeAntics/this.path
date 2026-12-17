@@ -431,7 +431,7 @@
 
     n <- sys.frame(1L)[["kernel"]][["executor"]][["nframe"]] + 2L
     ocall <- sys.call(n)
-    call <- .removeSource(ocall)
+    call <- rm_source(ocall)
 
 
     files <- list.files(initwd, all.files = TRUE, full.names = TRUE, no.. = TRUE)
