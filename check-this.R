@@ -115,7 +115,7 @@ local({  ## for submitting to CRAN https://cran.r-project.org/submit.html
 
     essentials:::.update_DESCRIPTION_Date()
     essentials:::.check_this(
-        build_opts = list(md5 = TRUE, "--sign", user = "iris"),
+        build_opts = list("--md5", "--sha256", "--user=iris"),
         INSTALL = FALSE,
         check = FALSE,
         chdir = TRUE
